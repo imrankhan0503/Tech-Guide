@@ -1,0 +1,48 @@
+<%- include('../partials/head') %>
+    <%- include('../partials/header') %>
+
+        <main>
+            <section class="detail-page">
+                <h2>
+                    <%= language.name %>
+                </h2>
+
+                <% if (language.image) { %>
+                    <img src="<%= language.image %>" alt="<%= language.name %>" class="detail-img">
+                    <% } else { %>
+                        <img src="/images/frontend.avif" alt="No image available" class="detail-img">
+                        <% } %>
+
+                            <% if (language.description) { %>
+                                <p>
+                                    <%= language.description %>
+                                </p>
+                                <% } else { %>
+                                    <p>No description available for this language.</p>
+                                    <% } %>
+
+                                        <% if (language.frontend && language.frontend.length> 0) { %>
+                                            <h3>Frontend Pathways:</h3>
+                                            <ul>
+                                                <% language.frontend.forEach(item=> { %>
+                                                    <li>
+                                                        <%= item %>
+                                                    </li>
+                                                    <% }) %>
+                                            </ul>
+                                            <% } %>
+
+                                                <% if (language.backend && language.backend.length> 0) { %>
+                                                    <h3>Backend Pathways:</h3>
+                                                    <ul>
+                                                        <% language.backend.forEach(item=> { %>
+                                                            <li>
+                                                                <%= item %>
+                                                            </li>
+                                                            <% }) %>
+                                                    </ul>
+                                                    <% } %>
+            </section>
+        </main>
+
+        <%- include('../partials/footer') %>

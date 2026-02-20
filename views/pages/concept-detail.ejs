@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+  <%- include('../partials/header') %>
+
+    <main>
+      <section class="detail-page">
+        <h2>
+          <%= concept.name %>
+        </h2>
+
+        <% if (concept.image) { %>
+          <img src="<%= concept.image %>" alt="<%= concept.name %>" class="detail-img">
+          <% } else { %>
+            <img src="<%= language.image %>" alt="<%= language.name %>" class="detail-img">
+            <% } %>
+
+              <% if (concept.description) { %>
+                <p>
+                  <%= concept.description %>
+                </p>
+                <% } else { %>
+                  <p>No description available for this concept.</p>
+                  <% } %>
+
+                    <% if (concept.topics && concept.topics.length> 0) { %>
+                      <h3>Related Topics:</h3>
+                      <ul>
+                        <% concept.topics.forEach(item=> { %>
+                          <li>
+                            <%= item %>
+                          </li>
+                          <% }) %>
+                      </ul>
+                      <% } %>
+      </section>
+    </main>
+
+    <%- include('../partials/footer') %>
