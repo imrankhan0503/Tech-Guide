@@ -12,8 +12,9 @@ router.get("/:slug", (req, res) => {
     l => l.slug === req.params.slug
   );
 
-  if (!language) return res.send("Language not found");
-
+  if (!language) {
+    return res.status(404).render("pages/404");
+}
   res.render("pages/language-detail", { language });
 });
 
